@@ -39,3 +39,36 @@ def clean_opsys(opsys):
     unmapped = sorted(clean[family.isna()].unique())
     assert not unmapped, f"operating systems without a family: {unmapped}"
     return clean, family
+
+
+import re
+
+DRIVE_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*(GB|TB)\s+(SSD|HDD|Flash Storage|Hybrid)")
+
+STORAGE_ORDER = ["SSD", "HDD", "Flash Storage", "Hybrid"]
+
+GB_PER_TB = 1000
+
+
+def parse_memory(memory):
+    """Parse one `Memory` string.
+
+    Returns (storage_type, total_gb, has_ssd). The storage type is a canonical label of the drive types
+    that are present, in a fixed order, for example "SSD + HDD". Two drives of the same type give one type
+    ("SSD") and their capacities are added. Raises AssertionError for text it does not understand.
+    """
+    drives = DRIVE_PATTERN.findall(memory)
+    assert drives, f"cannot parse Memory string: {memory!r}"
+    leftover = DRIVE_PATTERN.sub("", memory).replace("+", "").strip()
+    assert leftover == "", f"unrecognised text {leftover!r} in Memory string: {memory!r}"
+
+    types = {drive_type for _, _, drive_type in drives}
+    storage_type = " + ".join(t for t in STORAGE_ORDER if t in types)
+    total_gb = sum(float(value) * (GB_PER_TB if unit == "TB" else 1) for value, unit, _ in drives)
+    return storage_type, total_gb, "SSD" in types
+
+
+def parse_memory_series(memory):
+    """Apply `parse_memory` to a whole column. Returns a DataFrame with Storage_type, Storage_GB_total, has_SSD."""
+    parsed = [parse_memory(m) for m in memory]
+    return pd.DataFrame(parsed, columns=["Storage_type", "Storage_GB_total", "has_SSD"], index=memory.index)
