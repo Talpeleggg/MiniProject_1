@@ -72,3 +72,46 @@ def parse_memory_series(memory):
     """Apply `parse_memory` to a whole column. Returns a DataFrame with Storage_type, Storage_GB_total, has_SSD."""
     parsed = [parse_memory(m) for m in memory]
     return pd.DataFrame(parsed, columns=["Storage_type", "Storage_GB_total", "has_SSD"], index=memory.index)
+
+
+import numpy as np
+
+CPU_TIERS = ["Core i3", "Core i5", "Core i7", "Other"]
+DEDICATED_GPU_COMPANIES = ["Nvidia", "AMD"]
+KNOWN_GPU_COMPANIES = ["Intel", "Nvidia", "AMD", "ARM"]
+
+
+def screen_pixels(resolution):
+    """Number of pixels (width x height) taken from the end of the ScreenResolution text."""
+    width_height = resolution.str.extract(r"(\d+)x(\d+)\s*$").astype(float)
+    assert width_height.notna().all().all(), "a ScreenResolution without a WxH resolution at the end"
+    return (width_height[0] * width_height[1]).astype(int)
+
+
+def has_touchscreen(resolution):
+    """True when the ScreenResolution text mentions a touchscreen."""
+    return resolution.str.contains("Touchscreen", regex=False)
+
+
+def cpu_tier(cpu_type):
+    """Processor tier: Core i3 / Core i5 / Core i7, and Other for everything else."""
+    tier = cpu_type.str.extract(r"^(Core i[3579])")[0].fillna("Other")
+    unexpected = sorted(set(tier) - set(CPU_TIERS))
+    assert not unexpected, f"unexpected CPU tiers: {unexpected}"
+    return tier
+
+
+def log_price(price):
+    """Natural logarithm of the price in euro (the price must be positive)."""
+    assert (price > 0).all(), "log needs positive prices"
+    return np.log(price)
+
+
+def dedicated_gpu(gpu_company):
+    """True for a Nvidia or AMD graphics card, False for Intel or ARM (integrated graphics).
+
+    This is an approximation by company: some AMD cards are integrated graphics. It is stated as a limitation.
+    """
+    unknown = sorted(set(gpu_company) - set(KNOWN_GPU_COMPANIES))
+    assert not unknown, f"unknown GPU companies: {unknown}"
+    return gpu_company.isin(DEDICATED_GPU_COMPANIES)
