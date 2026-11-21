@@ -18,3 +18,24 @@ def load_raw(path=None):
     The raw file is never modified. Every cleaning step lives in `clean()` and works on a copy.
     """
     return pd.read_csv(path or DATA_PATH)
+
+
+OS_ALIASES = {"Mac OS X": "macOS"}
+
+OS_FAMILY = {
+    "Windows 10": "Windows", "Windows 7": "Windows", "Windows 10 S": "Windows",
+    "macOS": "macOS", "Linux": "Linux", "Chrome OS": "Chrome OS", "Android": "Android", "No OS": "No OS",
+}
+
+
+def clean_opsys(opsys):
+    """Unify aliases of the same operating system and add the OS family.
+
+    Returns (OpSys_clean, OS_family) as two Series with the same index as the input.
+    Only true aliases are merged: Windows versions are different products and stay separate.
+    """
+    clean = opsys.replace(OS_ALIASES)
+    family = clean.map(OS_FAMILY)
+    unmapped = sorted(clean[family.isna()].unique())
+    assert not unmapped, f"operating systems without a family: {unmapped}"
+    return clean, family
