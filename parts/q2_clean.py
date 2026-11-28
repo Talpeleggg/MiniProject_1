@@ -117,7 +117,7 @@ def dedicated_gpu(gpu_company):
     return gpu_company.isin(DEDICATED_GPU_COMPANIES)
 
 
-RARE_MIN_COUNT = 10
+RARE_MIN_COUNT = 10   # a category with fewer than 10 laptops counts as rare (same threshold as in the audit)
 
 
 def group_rare(series, min_count=RARE_MIN_COUNT, label="Other"):
