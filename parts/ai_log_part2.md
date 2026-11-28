@@ -185,3 +185,23 @@ For every task add: date, task id, what the AI did, what the student decided, ho
 - **Decision (student):** 10 figures, without those two.
 - **What the AI changed:** removed the two figure cells from `Q1_part2_analysis.ipynb` (the cell that defines the interval bins and counts the intervals outside the range stays, because the comparison figure uses the bins), updated the step 2 and step 3 text, and deleted the two PNG files from `figures/`.
 - **How it was verified:** the notebook runs from start to end and produces 10 figures.
+
+### 2026-11-28, task `t_q2d` (Part 3's notebook): figure added at Ohad's request
+
+- **What happened:** Ohad said something small was missing at the end of his notebook. The AI found no marked gap; the only visible one was that section D had no figure. The student asked to add one, after Ohad's agreement.
+- **What the AI did:** inserted one markdown cell and one code cell (`q2_outliers_overview.png`: actual price against the price the specification model predicts, and leverage against standardized residual) just before the final interpretation of `Q2_part3_analysis.ipynb`. No existing cell was changed (the diff is 73 added lines, 0 removed).
+- **How it was verified:** the notebook ran start to end in a temporary copy and the AI looked at the figure. The first version had a legend hiding three points and overlapping labels; both were fixed.
+- **Not done:** the interpretation text of Part 3 does not yet mention the figure; Ohad should decide whether to add a sentence. The PNG is not copied to `figures/` (it is regenerated at integration).
+
+### 2026-11-28, neutral review of both draft notebooks, then text fixes
+
+- **What the AI did:** ran both drafts from scratch in clean temporary folders, re-derived the quoted numbers with separate scripts (Q1 statistics and a broken-model check, Q2 storage parsing, correlations, regression, Mann-Whitney, Tukey fences), looked at the figures, and scanned for Hebrew. Then, at the student's request, fixed the findings in the build script (`_claude_local/build_final.py`, local only) and in `parts/strip_he_comments.py`; no notebook in `parts/` was edited.
+- **Found and fixed:** (1) the Hebrew-stripping script only removed lines starting with `# HE:`, so about 34 trailing Hebrew comments would have reached the submission; (2) the build script renamed a variable and by accident changed the titles of two Q1 D figures to "shown_runs"; (3) the closing Q1 interpretation used a 10 ms threshold although the final decision is 8 ms; (4) internal decision codes, "the student's choice" and "team board" in reader-facing text; (5) a few paragraphs starting in lower case; an empty cell; a variable `raw` overwritten in the Q2 report.
+- **Not fixed, left for the owners:** README is still empty; `AI_USAGE.md` is out of date (sections 3, 4, 6, 8; section 9 is the student's); the check text in Q1 C says a broken model gave 21 intervals in the 20-50 ms zone, and the reviewer got 23 with a different random stream; `seaborn` in `requirements.txt` is not used; no install in a brand-new environment was tested.
+- **How it was verified:** both stripped drafts ran start to end with no errors (Q1: 13 figures, Q2: 5 figures) and contain no Hebrew characters.
+
+### 2026-11-28, task `t_q1b`: check of the Fano explanation (for section 9)
+
+- **What the AI did:** at the student's request, ran `q1_models.simulate_bursting` for 200 s (seed 123) and computed the Fano factor for several windows, and compared it with a burst train whose bursts start at random times.
+- **Result:** Part 1's bursting neuron has Fano 3.37 (50 ms), 3.2 (100 ms), 2.2 (250 ms), 1.38 (500 ms) and 1.10 (1 s). The shortest quiet gap between bursts was 98.5 ms (mean 387.7 ms, CV 0.43). A burst train with random burst starts stays high at every window (3.55, 3.61 and 3.28 at 50 ms, 250 ms and 1 s).
+- **What it shows:** the fall of the Fano factor with window size comes from the minimum quiet period (nearly regular burst starts), as the earlier explanation said. The original check (above 2 at every window) fits only random-start bursts.
