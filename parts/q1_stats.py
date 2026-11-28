@@ -66,7 +66,7 @@ def short_isi_fraction(spikes, threshold=0.010):
 
 
 def short_isi_curve(spikes, thresholds):
-    """Decision b_thr: the short-interval fraction for every threshold in `thresholds` (seconds)."""
+    """The short-interval fraction for every threshold in `thresholds` (seconds)."""
     return np.array([short_isi_fraction(spikes, t) for t in thresholds])
 
 
@@ -89,11 +89,6 @@ def fano(spikes, T, window):
 
 
 def fano_curve(spikes, T, windows):
-    """Decision b_fano: the Fano factor for every window size in `windows` (seconds)."""
+    """The Fano factor for every window size in `windows` (seconds)."""
     return np.array([fano(spikes, T, w) for w in windows])
 
-
-def rate_over_time(spikes, T, bin_size=0.100):
-    """Decision b_bin: firing rate in Hz in consecutive bins of `bin_size` seconds (default 100 ms)."""
-    c = window_counts(spikes, T, bin_size)
-    return c / bin_size

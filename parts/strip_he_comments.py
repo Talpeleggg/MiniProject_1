@@ -16,14 +16,25 @@ def keep(line):
     return not line.lstrip().startswith("# HE:")
 
 
+def clean_line(line):
+    """Drop whole `# HE:` lines (None) and cut trailing `# HE:` comments off code lines."""
+    if not keep(line):
+        return None
+    if "# HE:" in line:
+        newline = "\n" if line.endswith("\n") else ""
+        return line.split("# HE:")[0].rstrip() + newline
+    return line
+
+
 def strip_notebook(path):
     with open(path, encoding="utf-8") as f:
         nb = json.load(f)
     removed = 0
     for cell in nb["cells"]:
         if cell["cell_type"] == "code":
-            kept = [line for line in cell["source"] if keep(line)]
-            removed += len(cell["source"]) - len(kept)
+            kept = [c for c in (clean_line(line) for line in cell["source"]) if c is not None]
+            removed += sum(1 for a, b in zip(cell["source"], cell["source"]) if "# HE:" in a)
+            # a trailing comment cut off the last line leaves no newline: that is fine in a notebook cell
             cell["source"] = kept
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(nb, f, ensure_ascii=False, indent=1)
@@ -34,10 +45,10 @@ def strip_notebook(path):
 def strip_python(path):
     with open(path, encoding="utf-8") as f:
         lines = f.readlines()
-    kept = [line for line in lines if keep(line)]
+    kept = [c for c in (clean_line(line) for line in lines) if c is not None]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.writelines(kept)
-    return len(lines) - len(kept)
+    return sum(1 for line in lines if "# HE:" in line)
 
 
 if __name__ == "__main__":
