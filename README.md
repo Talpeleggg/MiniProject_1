@@ -32,7 +32,7 @@ jupyter lab
 
 Open each notebook and choose **Kernel > Restart & Run All**. Run them from the repository root, because they read `data/` and write to `figures/`. Everything is self-contained: all functions are defined in a setup cell at the top of each notebook, and no other file is imported.
 
-Both notebooks run from start to end without errors. They are deterministic: every random step uses a fixed seed, so a second run gives the same numbers and figures. Measured on a Windows laptop, one after the other: Q1 takes about 35 seconds and Q2 about 30 seconds.
+Both notebooks run from start to end without errors. They are deterministic: every random step uses a fixed seed, so a second run gives the same numbers and figures. Measured on a Windows laptop in a new virtual environment installed only from `requirements.txt`: Q1 takes about 70 seconds and Q2 about 45 seconds.
 
 The raw data file is never modified. The assignment names it `laptop-price-dataset.csv`; the file we received is called `laptop_price_dataset .csv` (with a space), and we use a copy without the space in `data/`.
 
