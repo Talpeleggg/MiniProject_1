@@ -12,7 +12,7 @@ Each section heading in the notebooks names its author.
 
 ## 1. AI tools used
 
-All three of us worked with Claude Code (Anthropic, desktop app); Shahar used the Claude Opus 5.5 model and Tal used Claude Sonnet 5.5. No other AI tool was used.
+All three of us worked with Claude Code (Anthropic, desktop app); Ohad, Shahar and Tal used the Claude Opus 5.5 . No other AI tool was used.
 
 ## 2. How we worked with the AI
 
