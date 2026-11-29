@@ -7,6 +7,16 @@ Course: Neuroscience Data Analysis with Python. Two questions, each in its own n
 | Q1 | `Q1_neural_spikes.ipynb` | Simulates three neurons (regular, irregular, bursting) at the same mean rate of 10 Hz, explores and compares their firing patterns, tests that the simulation implements the intended models, and studies new realizations. |
 | Q2 | `Q2_laptop_analysis.ipynb` | Exploratory analysis of a laptop price dataset (1,275 laptops): data audit, cleaning and new variables, three analytical questions, unusual observations, and a short report. |
 
+## Team and division of work
+
+| Student | Sections |
+|---|---|
+| Shahar | Q1 A (models), Q1 C (validation), Q1 interpretation, Q2 E (report) |
+| Tal | Q1 B (exploration), Q1 D (new realizations), Q2 A (audit), Q2 B (cleaning), merging the parts into the final notebooks |
+| Ohad | Q2 C (analytical questions), Q2 D (unusual observations) |
+
+Each section heading in the notebooks names its author.
+
 ## Repository structure
 
 ```
@@ -63,4 +73,4 @@ The raw data file is never modified. The assignment names it `laptop-price-datas
 
 ## Use of AI
 
-AI tools were used for parts of the work. `AI_USAGE.md` lists the tools, the tasks given to them, examples of their output, how it was checked, and a case where we challenged or changed a suggestion.
+AI tools were used for parts of the work. `AI_USAGE.md` lists the tools, the tasks given to them, examples of their output, how it was checked, and the cases where each of us challenged or changed a suggestion.
