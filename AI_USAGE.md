@@ -8,7 +8,7 @@ Mini Project 1, three students. Part 1 (Shahar): Q1 A models and Q1 C validation
 |---|---|---|
 | Shahar (Part 1) | Claude Code (desktop app), model Claude Opus 5.5 | models and validation code for Q1, the Q1 interpretation, the Q2 report, the Q1 notebook text |
 | Tal (Part 2) | Claude Code (desktop app), model Claude Sonnet 5.5 | reading the assignment and the dataset, translating the instructions into Hebrew, the decision board, the statistics functions of Q1 B and D, the data audit and cleaning of Q2 A and B, two neutral reviews of the whole project, and assembling the two final notebooks |
-| Ohad (Part 3) | Claude Code (desktop app); the model version was not recorded in the log | the analysis code and text of Q2 C and D |
+| Ohad (Part 3) | Claude Code (desktop app) | the analysis code and text of Q2 C and D |
 
 No other AI tool was used. Claude was also used to read the assignment PDF, to build an interactive decision board (see section 2) and to translate the instructions into Hebrew for the students.
 
@@ -104,7 +104,7 @@ It turned out that in Shahar's model there is a minimal quiet period between bur
 
 I learned from this not to treat the suggestions of the AI as obvious. Like me, who investigates and sometimes errs, it too can make inaccurate assumptions. It is like another person, and one should be critical of it too.
 
-*(The Fano curve in the final notebook is the mean of 30 recordings of 200 seconds and reaches about 1.4 at one second; the numbers above are from the single simulation described here.)*
+*Note: the numbers above come from one simulation. In the final notebook the Fano curve is the average of 30 simulations, so at a window of one second it is about 1.4.*
 
 ### 9.2 Shahar (Part 1)
 
