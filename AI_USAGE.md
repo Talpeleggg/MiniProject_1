@@ -16,14 +16,14 @@ All three of us worked with Claude Code (Anthropic, desktop app); Ohad, Shahar a
 
 ## 2. How we worked with the AI
 
-The AI proposed and we decided, before every analytical step. For this the AI built a decision board: each decision with its options, a short scientific or statistical background, and one recommended option. Nothing was chosen in advance; a decision existed only after one of us chose it. The reasons for the decisions are written in the notebooks.
+First, we did a scientific research about the statistical, neurophysiology and computing so we can get a background for the project's disciplines. The AI proposed some solutions based on our research - and we decided, before every analytical step. For this, the AI built a decision board: each decision with its options, a short scientific or statistical background and the advantages and disadvantages for each choice. Nothing was chosen in advance- a decision existed only after one of us chose it- some basic descisions about the project we did together during the work on it. The reasons for the decisions are written in the notebooks.
 
 ## 3. Tasks we gave to the AI
 
-- Reading the assignment PDF and translating it into Hebrew; a first look at the dataset.
+- Reading the assignment PDF and translating it into Hebrew- a first look at the dataset.
 - Writing the code of each section from our decisions: the neuron models, the statistics functions, the validation checks, the cleaning functions, the statistical helpers (regression, bootstrap, Holm correction, effect size, leverage), and the figures.
 - First drafts of the interpretation texts, written from the printed results. Each of us is responsible for the text of their own sections.
-- Merging the three parts into the two final notebooks, and three independent reviews at the end: a row-by-row check of the cleaned table, a critical review of all figures, and a review of the whole submission as a grader would do it.
+- Merging the three parts into the two final notebooks, and three independent reviews at the end: a row-by-row check of the cleaned table, a critical review of all figures, and a review of the whole submission and test the run as a whole 2 notebooks.
 
 ## 4. Important code and suggestions from the AI
 
