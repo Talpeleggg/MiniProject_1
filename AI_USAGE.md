@@ -23,7 +23,7 @@ First, we did a scientific research about the statistical, neurophysiology and c
 - Reading the assignment PDF and translating it into Hebrew- a first look at the dataset.
 - Writing the code of each section from our decisions: the neuron models, the statistics functions, the validation checks, the cleaning functions, the statistical helpers (regression, bootstrap, Holm correction, effect size, leverage), and the figures.
 - First drafts of the interpretation texts, written from the printed results. Each of us is responsible for the text of their own sections.
-- Merging the three parts into the two final notebooks, and three independent reviews at the end: a row-by-row check of the cleaned table, a critical review of all figures, and a review of the whole submission and test the run as a whole 2 notebooks.
+- Merging the three parts into the two final notebooks, and final checks at the end: a row-by-row check of the cleaned table, a check of all figures, and a run of both notebooks from start to end.
 
 ## 4. Important code and suggestions from the AI
 
@@ -60,14 +60,13 @@ Checked against a hand calculation; the AI's first test of it had a wrong expect
 - Q1: checks that the simulation implements the intended model, including checks that were shown to be able to fail.
 - Q2: every transformation is compared with the raw data (cross-tables, a second independent computation, 15 random rows checked by eye). An independent check of 251 rows found no errors.
 - Both notebooks run from start to end in a new environment installed only from `requirements.txt`.
-- At the end, an independent reviewer (an AI agent instructed to grade the project as a strict teaching assistant, with no access to our notes) read the submission. We fixed what it found: checks of the burst parameters and a stricter CV test in Q1 C, the processor family and the graphics flag as checks of the Q2 regression, and clearer figures and text.
 
 ## 6. Mistakes of the AI that we caught
 
 - The first Q1 model started each neuron at a random time in its first interval. A check showed that the irregular neuron fired too much in short recordings (10.1 Hz at 5 s, 11 Hz at 0.5 s). We fixed the model (a 2 s warm-up) instead of only documenting it.
 - Before any code, the AI estimated the CV of the bursting neuron at about 1.6. The simulation gave about 1.9.
 - Some tests written by the AI had wrong expected values (the order of the storage label, the Holm correction). In both cases the function was right and the test was corrected.
-- Some figures had problems the AI did not notice at first (missing intervals, overlapping labels, a cut axis that exaggerated a small difference). We found them by looking at the figures and in an independent review of all figures, and fixed them.
+- Some figures had problems the AI did not notice at first (missing intervals, overlapping labels, a cut axis that exaggerated a small difference). We found them by looking at the figures, and fixed them.
 
 ## 7. An assumption, mistake or suggestion that we challenged, changed or verified independently
 
@@ -81,20 +80,18 @@ When we ran the code on Shahar's model, the check failed. The Fano factor of the
 
 The easy solution was to lower the number 2 so that the check would pass, or to change the model so that it fits the check. I decided not to do that, and not to change things by hand to get nice results. First I wanted to understand why it happens.
 
-It turned out that in Shahar's model there is a minimal quiet period between bursts, so the bursts arrive at an almost constant pace. In a short window one can catch a burst or miss it, so the Fano factor is high. In a long window about the same number of bursts enters each time, so the Fano factor is low. We checked this in a simulation of 200 seconds: the Fano factor was 3.4 in a window of 50 milliseconds, 2.2 in a window of 250 milliseconds and 1.1 in a window of one second. When the bursts started at completely random times, the Fano factor stayed high in all windows (between 3.3 and 3.6). That is, the model is right and the check was wrong. We fixed the check: above 2 up to a window of 250 milliseconds, and above 1 in all windows.
+It turned out that the model was right and the check was wrong. In Shahar's model there is a minimal quiet period between bursts, so the bursts arrive at an almost regular pace. With a short window, whether a window catches a burst is a matter of chance, so the counts vary a lot and the Fano factor is high. With a long window, every window contains about the same number of bursts, so the counts hardly vary and the Fano factor is low. A simulation of 200 seconds confirmed this: 3.4 in a window of 50 milliseconds, 2.2 in a window of 250 milliseconds and 1.1 in a window of one second. As a comparison, when the bursts started at completely random times, the Fano factor stayed high in all windows (between 3.3 and 3.6). So the drop comes from the regular pace of the bursts, not from a problem in the code. We fixed the check to match: above 2 up to a window of 250 milliseconds, and above 1 in all windows.
 
 I learned from this not to treat the suggestions of the AI as obvious. Like me, who investigates and sometimes errs, it too can make inaccurate assumptions. It is like another person, and one should be critical of it too.
 
-*Note: the numbers above come from one simulation. In the final notebook the Fano curve is the average of 30 simulations, so at a window of one second it is about 1.4, and the control with bursts at random times (Q1 B step 3) gives 3.8 to 4.4.*
+*Note: these numbers come from one simulation. The final notebook averages 30 simulations, so at a window of one second it shows about 1.4.*
 
 ### 7.2 Shahar: the report text and the number of checks
 
 **Example 1: the report text.**
-- The AI suggested writing the report as fixed text, with a check that warns when a number changes; but when the data change, the text itself does not change.
-- What bothered me: if something changes, nothing in the text changes and it stays exactly the same, so the text can become wrong after the data change.
-- I suggested making the text change dynamically.
-- The result is code that changes dynamically and prints the text according to the results of the analysis.
-- The AI suggested a warning that pops up a note when the analysis changes, but that was not enough for me: I wanted the text to change dynamically and work by itself.
+- The AI suggested writing the report as fixed text, with a warning that pops up when a number changes.
+- What bothered me: the warning does not change the text, so after the data change the text can silently become wrong.
+- I asked for the text to be written by code from the results of the analysis, so that it updates by itself. This is what we did.
 
 **Example 2: the number of checks.**
 - The AI suggested a long list of checks, 9 checks on the board, more than required, and a long implementation.
@@ -114,7 +111,7 @@ Claude marked the two rows as strange and remarked that we had not checked where
 
 What I actually found:
 
-1. Tal checked five physical plausibility rules (which flagged only one laptop) and also the agreement between the specification written in the model name and the columns: the RAM matched in 151 of 151 rows, and the storage in 148 of 151 (the three exceptions are the difference between 1,008 GB and 1 TB). But she did not check the screen size or the type against the model name. The rule "small screen and heavy" is limited to 13.3 inches and below, so 15.6 did not trigger it. This explains why it was not caught, but not where the error came from.
+1. Tal checked five physical plausibility rules (which flagged only one laptop; this is a different check from the fit check in section D that flagged 31) and also the agreement between the specification written in the model name and the columns: the RAM matched in 151 of 151 rows, and the storage in 148 of 151 (the three exceptions are the difference between 1,008 GB and 1 TB). But she did not check the screen size or the type against the model name. The rule "small screen and heavy" is limited to 13.3 inches and below, so 15.6 did not trigger it. This explains why it was not caught, but not where the error came from.
 
 To verify that the source of the error is not Tal, I asked Claude to compare the two rows in the raw file with the clean table, and I checked myself in the tables (rows 458 and 760 in the CSV) and the values came out identical. The cleaning keeps the 15 original columns as they are and does not delete rows, so this is not a result of the cleaning.
 
