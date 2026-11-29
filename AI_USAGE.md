@@ -23,7 +23,7 @@ The AI proposed and we decided, before every analytical step. For this the AI bu
 - Reading the assignment PDF and translating it into Hebrew; a first look at the dataset.
 - Writing the code of each section from our decisions: the neuron models, the statistics functions, the validation checks, the cleaning functions, the statistical helpers (regression, bootstrap, Holm correction, effect size, leverage), and the figures.
 - First drafts of the interpretation texts, written from the printed results. Each of us is responsible for the text of their own sections.
-- Merging the three parts into the two final notebooks, and two independent reviews at the end: a row-by-row check of the cleaned table, and a critical review of all figures.
+- Merging the three parts into the two final notebooks, and three independent reviews at the end: a row-by-row check of the cleaned table, a critical review of all figures, and a review of the whole submission as a grader would do it.
 
 ## 4. Important code and suggestions from the AI
 
